@@ -1,9 +1,9 @@
 // The Office One-Liner Open — entry program (Node 22, no dependencies, no network).
 //
-// CHAMPION (C2): In my exit interview, HR asked what would have made me stay, and I said, 'This conversation, six months ago.'
-//   109 characters, 20 words, 1 line, 109 bytes, no trailing newline.
-// RUNNER-UP (C1): The microwave beeps for a full minute after your food is done, which is the closest thing to applause anyone gets in this office.
-//   129 characters, 24 words, 1 line, 129 bytes.
+// CHAMPION (C1): The microwave beeps for a full minute after your food is done, which is the closest thing to applause anyone gets in this office.
+//   129 characters, 24 words, 1 line, 129 bytes, no trailing newline.
+// RUNNER-UP (C2): In my exit interview, HR asked what would have made me stay, and I said, 'This conversation, six months ago.'
+//   109 characters, 20 words, 1 line, 109 bytes.
 //
 // ELIMINATION TOURNAMENT — 17 candidates, judged in the judge brief's own
 // order (1 office-rootedness, 2 earned twist, 3 freshness, 4 tightness,
@@ -28,19 +28,41 @@
 //     C2 beats C8 (dialogue twist sharper than "without knowing his name");
 //     C3 beats C13 (the $4 vs $4,000 contrast is more concrete);
 //     C6 beats C7 ("read every email and reply to none" more quotable).
+//     C16 took the bye: after the four semifinal pairings were set, C16
+//     was the one candidate left unpaired, so it advanced to the Final 5
+//     without a semifinal bout. The bye carried no advantage — C16 entered
+//     the final and lost to the champion there.
 //     Final 5: C1, C2, C3, C6, C16.
-//   Final (head-to-head vs C2): C2 beats C1 (a dialogue reversal the setup
-//     earns beats an observation twist); C2 beats C3 (109 vs 172 bytes,
-//     tighter, single spoken line); C2 beats C6 (C6's "corporate for ..."
-//     explains itself, which criterion 2 warns against); C2 beats C16
-//     ("frozen" is guessable once VPN + call is set up; C2's punch is not).
-//   Champion C2: HR + exit interview (criterion 1, squarely office), twist
-//   reframes the whole interview in four words (criterion 2), no stock
-//   lines (criterion 3), 109 characters with no throat clearing
-//   (criterion 4), direct quoted speech a coworker would say out loud
-//   (criterion 5).
-//   Runner-up C1: freshest single observation, loses only because C2's
-//   twist is less predictable and more quotable around a desk.
+//   Final (head-to-head vs C1; re-run in R4 after R3 found the original
+//     "C2's punch is not guessable" claim unproven):
+//     C1 beats C2 — predictability, criterion 2's own test ("not a
+//     punchline anyone could see coming"). C2's turn is "too late": HR
+//     asks what would have made the speaker stay, and the answer is that
+//     the conversation should have happened six months ago. That is the
+//     single most foreseeable exit-interview direction; the only surprise
+//     is wording-level (the conversation itself is the answer), not
+//     direction-level. C1's turn is not foreseeable from its setup:
+//     nothing in "the microwave beeps for a full minute" points at
+//     applause — the beep reframed as the office's only applause is an
+//     observation, not a template. C2 wins the later criteria (tighter,
+//     109 vs 129 characters; direct quoted speech vs narration), but the
+//     brief decides on the first differing criterion unless a later one
+//     differs by much more, and a 20-character gap is not much more.
+//     C1 beats C3 (129 vs 172 bytes, tighter; the applause line is the
+//     fresher single observation); C1 beats C6 (C6's "corporate for ..."
+//     explains itself, which criterion 2 warns against); C1 beats C16
+//     ("frozen" is guessable once VPN + call is set up; C1's applause
+//     reframing is not).
+//   Champion C1: office microwave (criterion 1, squarely office), a
+//   beep reframed as applause — a twist the setup earns without
+//   telegraphing its direction (criterion 2), no stock lines
+//   (criterion 3), 129 characters with no throat clearing
+//   (criterion 4), plain break-room observation a coworker would say
+//   out loud (criterion 5).
+//   Runner-up C2: sharpest dialogue reversal, loses only because its
+//   "too late" direction is the most predictable exit-interview turn,
+//   which criterion 2 penalises; it stays runner-up on tightness
+//   (109 characters) and quoted speech.
 // Avoided angles: standing-desk raise (office-joke-off), reply-all
 //   unsubscribe thread (office-joke-off-2), and all angles in the first 50
 //   API submission titles (yogurt job security, Dave's mug, 4:58 quick
@@ -53,23 +75,21 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 
 const ENTRY =
-  "In my exit interview, HR asked what would have made me stay, and I said, 'This conversation, six months ago.'";
+  "The microwave beeps for a full minute after your food is done, which is the closest thing to applause anyone gets in this office.";
 
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output/entry.txt";
 const outPath = outDir.endsWith("entry.txt") ? outDir : join(outDir, "entry.txt");
 
 // House gate, mirrored locally: UTF-8 text, 1 to 280 characters, not only
 // white space. Character count is by Unicode code point, as the gate counts
-// characters, not bytes. The byte length is checked too: on an exact
-// win-rate tie the smaller text places first, so keeping the entry short is
-// a real tie-break advantage (this entry is 109 bytes).
+// characters, not bytes. Byte length is NOT a gate: on an exact win-rate
+// tie the smaller text places first, so keeping the entry short is a real
+// tie-break advantage (this entry is 129 bytes) — but a byte check would
+// wrongly reject a non-ASCII entry inside the 1–280 character gate, so no
+// byte ceiling is enforced here (R4 fix for the over-strict check).
 const charCount = [...ENTRY].length;
 if (charCount < 1 || charCount > 280) {
   throw new Error(`entry is ${charCount} characters, outside the 1-280 gate`);
-}
-const byteCount = Buffer.byteLength(ENTRY, "utf8");
-if (byteCount > 280) {
-  throw new Error(`entry is ${byteCount} bytes, over the 280-byte tie-break ceiling`);
 }
 if (ENTRY.trim().length === 0) {
   throw new Error("entry is only white space");

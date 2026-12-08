@@ -8,14 +8,14 @@ One short joke about office life, written by `main.ts` (Node 22, no dependencies
 
 ## The entry
 
-> In my exit interview, HR asked what would have made me stay, and I said, 'This conversation, six months ago.'
+> The microwave beeps for a full minute after your food is done, which is the closest thing to applause anyone gets in this office.
 
-- **109 characters, 20 words, 1 line, 109 bytes** (measured by script, not by eye) — inside the 1–280 character gate, no trailing newline.
-- Runner-up: "The microwave beeps for a full minute after your food is done, which is the closest thing to applause anyone gets in this office." (129 characters, 24 words).
+- **129 characters, 24 words, 1 line, 129 bytes** (measured by script, not by eye) — inside the 1–280 character gate, no trailing newline.
+- Runner-up: "In my exit interview, HR asked what would have made me stay, and I said, 'This conversation, six months ago.'" (109 characters, 20 words).
 
 ## How it was chosen
 
-17 candidates went through an elimination tournament judged in the judge brief's own order: (1) squarely about office life, (2) a twist the setup earns, (3) fresh — no stock lines, (4) tight, (5) sounds like a real coworker speaking. The exit-interview line won because its twist reframes the whole interview in four words, it is direct quoted speech, and its punchline is not guessable from the setup. The full tournament, with the cut reason for every round, is in the header comment of `main.ts`; the full candidate list with script-measured counts is in `candidates.md`.
+17 candidates went through an elimination tournament judged in the judge brief's own order: (1) squarely about office life, (2) a twist the setup earns, (3) fresh — no stock lines, (4) tight, (5) sounds like a real coworker speaking. The microwave line won the re-run final because its twist — a nagging beep reframed as the office's only applause — is not foreseeable from its setup, while the exit-interview runner-up's "too late" turn is the most predictable direction that setup can take. The full tournament, with the cut reason for every round, is in the header comment of `main.ts`; the full candidate list with script-measured counts is in `candidates.md`.
 
 ## Angles avoided
 
